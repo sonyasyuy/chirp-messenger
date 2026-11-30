@@ -49,7 +49,7 @@ chirp/
 │   └── messaging/main.go
 │
 ├── internal/
-│   ├── identity/
+│   ├── identity/                 — Ограниченный контекст 1.
 │   │   ├── domain/               — сущности и правила
 │   │   │   ├── user.go           (User, NewUser)
 │   │   │   ├── email.go          (value object Email)
@@ -63,7 +63,7 @@ chirp/
 │   │       ├── postgres/user_repository.go
 │   │       └── grpc/server.go
 │   │
-│   ├── chats/
+│   ├── chats/                   — Ограниченный контекст 2.
 │   │   ├── domain/               (Chat, Member, ChatType)
 │   │   ├── app/                  (CreateChat, AddMember…)
 │   │   └── adapters/
@@ -71,7 +71,7 @@ chirp/
 │   │       ├── outbox/           (воркер публикации событий)
 │   │       └── grpc/
 │   │
-│   ├── messaging/
+│   ├── messaging/               — Ограниченный контекст 3.
 │   │   ├── domain/               (Message, MessageSent)
 │   │   ├── app/                  (SendMessage, GetHistory)
 │   │   └── adapters/
